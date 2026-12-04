@@ -226,6 +226,7 @@ ResumeKit/
 ├── AGENTS.md                 # 仓库维护简要指南
 ├── RULES.md                  # 简历业务规则权威源(强制)
 ├── REGRESSION.md             # 已认可验收的轻量回归核对清单
+├── COMPOSITION.md            # 模板可组合规范（单文件，不加框架）
 ├── README.md                 # 本文件
 ├── LICENSE                   # MIT License
 └── .gitignore                # 隐私目录 + .gitkeep 白名单
@@ -242,7 +243,7 @@ ResumeKit/
 
 [MIT](./LICENSE) © 2026 xingmangHi
 
-详细的项目运行规则与异常处理见 [`RULES.md`](./RULES.md)，AI 协作入口见 [`SKILL.md`](./SKILL.md)。改模板后的已认可核对步骤见 [`REGRESSION.md`](./REGRESSION.md)。
+详细的项目运行规则与异常处理见 [`RULES.md`](./RULES.md)，AI 协作入口见 [`SKILL.md`](./SKILL.md)。改模板后的已认可核对步骤见 [`REGRESSION.md`](./REGRESSION.md)。基于现有模板组合或新建模板见 [`COMPOSITION.md`](./COMPOSITION.md)。
 
 ---
 
