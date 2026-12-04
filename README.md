@@ -225,6 +225,7 @@ ResumeKit/
 ├── SKILL.md                  # AI 简历美化 Skill 主入口
 ├── AGENTS.md                 # 仓库维护简要指南
 ├── RULES.md                  # 简历业务规则权威源(强制)
+├── REGRESSION.md             # 已认可验收的轻量回归核对清单
 ├── README.md                 # 本文件
 ├── LICENSE                   # MIT License
 └── .gitignore                # 隐私目录 + .gitkeep 白名单
@@ -241,7 +242,7 @@ ResumeKit/
 
 [MIT](./LICENSE) © 2026 xingmangHi
 
-详细的项目运行规则与异常处理见 [`RULES.md`](./RULES.md)，AI 协作入口见 [`SKILL.md`](./SKILL.md)。
+详细的项目运行规则与异常处理见 [`RULES.md`](./RULES.md)，AI 协作入口见 [`SKILL.md`](./SKILL.md)。改模板后的已认可核对步骤见 [`REGRESSION.md`](./REGRESSION.md)。
 
 ---
 
@@ -260,6 +261,7 @@ ResumeKit/
 - 检查 PDF 页数、内容完整性、裁切情况、字体嵌入
 - 记录实际生效的边距、字体回退、打印参数
 - 不同 AI 产品的能力边界不同，需根据实际能力选择工作模式（见 `RULES.md` §0）
+- 仓库内已认可的重复核对步骤见 [`REGRESSION.md`](./REGRESSION.md)；Chrome 无头 PDF 与 Edge 图形界面打印要分开记录
 
 ---
 
