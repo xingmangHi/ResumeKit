@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简约_互联网_酒红简历模板</title>
+<style>
+  :root {
+    --primary:      #800020;
+    --primary-dark: #5c0018;
+    --text:         #1a1a1a;
+    --muted:        #6b7280;
+    --divider:      #800020;
+    --bg:           #ffffff;
+    --paper:        #ffffff;
+    --tag-bg:       #F7F1F2;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "思源黑体", "Microsoft YaHei", "微软雅黑",
+                 -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Hiragino Sans GB",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.42;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 14mm 16mm 12mm 16mm;
+    background: var(--paper);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  @media screen {
+    html { background: #888; }
+    body { background: #888; padding: 20px; }
+    .page {
+      outline: 1.5px solid #555;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+    .page:last-child { margin-bottom: 0; }
+  }
+
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; }
+    .page {
+      outline: none;
+      box-shadow: none;
+      margin: 0;
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+    .section-title, .nav-title { break-after: avoid; }
+    .item { break-inside: avoid; }
+    .header { break-after: avoid; }
+  }
+
+  strong { font-weight: 700; color: var(--text); }
+  em { font-style: italic; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    background: var(--tag-bg);
+    padding: 0 0.28em;
+    font-size: 0.92em;
+  }
+  a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--primary); }
+  a:hover { opacity: 0.82; }
+  blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 8px;
+    color: var(--muted);
+    margin: 4px 0;
+  }
+
+  .header { margin-bottom: 10px; }
+  .name {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.1;
+  }
+  .role {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .contact {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .contact > span:not(:last-child)::after { content: "  ·  "; }
+
+  .block {
+    display: grid;
+    grid-template-columns: 28mm 1fr;
+    column-gap: 8mm;
+    align-items: start;
+    margin-top: 8px;
+  }
+  .nav-title {
+    padding-top: 1px;
+  }
+  .nav-en {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .nav-zh {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .nav-line {
+    width: 16px;
+    height: 2px;
+    background: var(--primary);
+    margin-top: 6px;
+  }
+  .block-body { min-width: 0; }
+
+  .summary { margin-top: 0; }
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8mm;
+    row-gap: 3px;
+  }
+  .skills > div {
+    padding-left: 12px;
+    text-indent: -12px;
+  }
+  .skills > div::before {
+    content: "•";
+    color: var(--primary);
+    margin-right: 6px;
+  }
+
+  .item { margin-top: 7px; }
+  .item:first-of-type { margin-top: 0; }
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .item-date {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+  .item-role {
+    font-size: 12.5px;
+    color: var(--text);
+    font-weight: 600;
+    margin: 1px 0 2px;
+  }
+  .item-list > div {
+    padding-left: 14px;
+    text-indent: -14px;
+    margin-top: 1px;
+  }
+  .item-list > div::before {
+    content: "◆";
+    color: var(--primary);
+    font-size: 0.7em;
+    margin-right: 6px;
+  }
+  .tag {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .prefix { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="name">姓&nbsp;&nbsp;名</div>
+    <div class="role">求职意向：战略咨询</div>
+    <div class="contact">
+      <span>+86 XXX XXXX XXXX</span>
+      <span>name@example.com</span>
+      <span>github.com/your-name</span>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="nav-title section-title">
+      <div class="nav-en">Profile</div>
+      <div class="nav-zh">个人简介</div>
+      <div class="nav-line"></div>
+    </div>
+    <div class="block-body summary">
+      关注企业增长与数字化转型相关课题，能把调研、方案与落地节奏写清楚，并与业务同事协同推进。
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="nav-title section-title">
+      <div class="nav-en">Skills</div>
+      <div class="nav-zh">专业技能</div>
+      <div class="nav-line"></div>
+    </div>
+    <div class="block-body skills">
+      <div>增长策略梳理</div>
+      <div>商业尽职调查</div>
+      <div>市场进入分析</div>
+      <div>财务建模基础</div>
+      <div>组织协作与汇报</div>
+      <div>研究文档撰写</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="nav-title section-title">
+      <div class="nav-en">Experience</div>
+      <div class="nav-zh">工作经历</div>
+      <div class="nav-line"></div>
+    </div>
+    <div class="block-body">
+      <div class="item">
+        <div class="item-head">
+          <span>某某公司</span>
+          <span class="item-date">XXXX.XX - XXXX.XX</span>
+        </div>
+        <div class="item-role">咨询顾问</div>
+        <div class="item-list">
+          <div><span class="tag">【课题推进】</span>参与 xx项目，协助梳理问题、形成建议并跟进试点。</div>
+          <div><span class="tag">【调研分析】</span>整理访谈与公开资料，输出可供评审的分析材料。</div>
+          <div><span class="tag">【团队协作】</span>配合项目经理安排周报与材料版本，保证交付节点。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <span>某某公司</span>
+          <span class="item-date">XXXX.XX - XXXX.XX</span>
+        </div>
+        <div class="item-role">分析员</div>
+        <div class="item-list">
+          <div><span class="tag">【市场研究】</span>协助完成行业扫描与竞品对照，供方案讨论使用。</div>
+          <div><span class="tag">【材料撰写】</span>参与汇报稿与附录整理，核对数据口径。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="nav-title section-title">
+      <div class="nav-en">Education</div>
+      <div class="nav-zh">教育背景</div>
+      <div class="nav-line"></div>
+    </div>
+    <div class="block-body">
+      <div class="item">
+        <div class="item-head">
+          <span>某某大学&nbsp;&nbsp;硕士</span>
+          <span class="item-date">XXXX.XX - XXXX.XX</span>
+        </div>
+        <div class="item-role">某某专业（某某方向）</div>
+        <div class="item-list">
+          <div><span class="prefix">成绩与荣誉</span>：GPA 3.6/4；XXX 一等奖(XXXX)。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <span>某某大学&nbsp;&nbsp;本科</span>
+          <span class="item-date">XXXX.XX - XXXX.XX</span>
+        </div>
+        <div class="item-role">某某专业</div>
+        <div class="item-list">
+          <div><span class="prefix">成绩</span>：GPA 3.5/4；某某层次/荣誉。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

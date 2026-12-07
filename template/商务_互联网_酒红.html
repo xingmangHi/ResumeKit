@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>商务_互联网_酒红简历模板</title>
+<style>
+  :root {
+    --primary:       #712E36;
+    --primary-dark:  #5A242B;
+    --primary-banner:#712E36;
+    --primary-banner-fg: #ffffff;
+    --text:          #222222;
+    --muted:         #6b7280;
+    --divider:       #712E36;
+    --bg:            #ffffff;
+    --paper:         #ffffff;
+    --tag-bg:        #F7F1F2;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "思源黑体", "Microsoft YaHei", "微软雅黑",
+                 -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Hiragino Sans GB",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.45;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .container {
+    width: 210mm;
+    height: 297mm;
+    padding: 0;
+    background: var(--paper);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  @media screen {
+    html { background: #888; }
+    body { background: #888; padding: 20px; }
+    .container {
+      outline: 1.5px solid #555;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+    }
+  }
+
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; }
+    .container {
+      outline: none;
+      box-shadow: none;
+    }
+    .section-title { break-after: avoid; }
+    .item { break-inside: avoid; }
+    .banner { break-after: avoid; }
+  }
+
+  strong { font-weight: 700; color: var(--text); }
+  em { font-style: italic; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    background: var(--tag-bg);
+    padding: 0 0.28em;
+    font-size: 0.92em;
+  }
+  a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--primary); }
+  a:hover { opacity: 0.82; }
+  blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 8px;
+    color: var(--muted);
+    margin: 4px 0;
+  }
+
+  .banner {
+    background: var(--primary-banner);
+    color: var(--primary-banner-fg);
+    padding: 14mm 14mm 12mm 14mm;
+    display: grid;
+    grid-template-columns: 1fr 32mm;
+    column-gap: 10mm;
+    align-items: center;
+    overflow: visible;
+  }
+  .banner a { color: var(--primary-banner-fg); border-bottom-color: rgba(255,255,255,0.65); }
+  .banner-name {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.1;
+  }
+  .banner-role {
+    font-size: 14px;
+    margin-top: 6px;
+    color: rgba(255,255,255,0.92);
+  }
+  .banner-contact {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .banner-contact > span { white-space: nowrap; margin-right: 14px; }
+  .photo-frame {
+    width: 32mm;
+    height: 40mm;
+    background: #ffffff;
+    border: 2px solid rgba(255,255,255,0.85);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .body {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 8mm;
+    align-items: start;
+    padding: 10mm 14mm 12mm 14mm;
+  }
+  .col { min-width: 0; }
+
+  .section { margin-top: 8px; }
+  .col > .section:first-child { margin-top: 0; }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .edu-date, .item-date {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .edu-item { margin-bottom: 8px; }
+  .edu-date { margin-bottom: 1px; }
+  .edu-school { font-weight: 700; }
+  .edu-meta { color: var(--text); font-size: 12.5px; }
+
+  .item { margin-top: 8px; }
+  .item:first-of-type { margin-top: 0; }
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .item-role {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    margin: 1px 0 2px;
+  }
+  .item-list > div {
+    padding-left: 12px;
+    text-indent: -12px;
+    margin-top: 1px;
+  }
+  .item-list > div::before {
+    content: "•";
+    color: var(--primary);
+    margin-right: 6px;
+  }
+  .prefix { font-weight: 700; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--primary-dark);
+    padding: 2px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="banner">
+    <div>
+      <div class="banner-name">姓&nbsp;&nbsp;名</div>
+      <div class="banner-role">求职意向：市场营销</div>
+      <div class="banner-contact">
+        <span><span class="prefix">电话</span>：+86 XXX XXXX XXXX</span>
+        <span><span class="prefix">邮箱</span>：name@example.com</span><br>
+        <span>github.com/your-name</span>
+      </div>
+    </div>
+    <div class="photo-frame">照片</div>
+  </header>
+
+  <div class="body">
+    <div class="col">
+      <section class="section">
+        <div class="section-title">教育背景</div>
+        <div class="edu-item">
+          <div class="edu-date">XXXX.XX - XXXX.XX</div>
+          <div class="edu-school">某某大学</div>
+          <div class="edu-meta">某某专业（某某方向）｜硕士</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-date">XXXX.XX - XXXX.XX</div>
+          <div class="edu-school">某某大学</div>
+          <div class="edu-meta">某某专业｜本科</div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-title">专业技能</div>
+        <div class="tags">
+          <span class="tag">品牌策划</span>
+          <span class="tag">整合传播</span>
+          <span class="tag">团队协作</span>
+          <span class="tag">预算控制</span>
+          <span class="tag">商务沟通</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="section">
+        <div class="section-title">工作经历</div>
+        <div class="item">
+          <div class="item-head">
+            <span>某某公司</span>
+            <span class="item-date">XXXX.XX - XXXX.XX</span>
+          </div>
+          <div class="item-role">市场营销主管</div>
+          <div class="item-list">
+            <div><span class="prefix">规划</span>：参与 xx 品牌的年度传播规划，并跟进关键节点落地。</div>
+            <div><span class="prefix">渠道</span>：协调线上与线下渠道，整理效果数据并给出下一轮建议。</div>
+            <div><span class="prefix">团队</span>：协助带教新同学，保证日常物料按时完成。</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <span>某某公司</span>
+            <span class="item-date">XXXX.XX - XXXX.XX</span>
+          </div>
+          <div class="item-role">品牌专员</div>
+          <div class="item-list">
+            <div><span class="prefix">活动</span>：参与 xx活动 的方案撰写与现场执行。</div>
+            <div><span class="prefix">内容</span>：整理对外口径与基础物料，保持信息一致。</div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-title">项目经验</div>
+        <div class="item">
+          <div class="item-head">
+            <span>xx项目</span>
+            <span class="item-date">XXXX.XX - XXXX.XX</span>
+          </div>
+          <div class="item-role">项目负责人</div>
+          <div class="item-list">
+            <div><span class="prefix">策划</span>：制定跨渠道传播方案，并协调设计与运营分工。</div>
+            <div><span class="prefix">复盘</span>：汇总活动数据，形成可复用的执行清单。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>
