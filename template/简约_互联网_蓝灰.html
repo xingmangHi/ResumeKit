@@ -70,6 +70,21 @@
     .header { break-after: avoid; }
   }
 
+  /* —— 页顶居中倒梯形装饰（贴顶边，上宽下窄） —— */
+  .page-top-trap {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 47.5mm;
+    height: 6.6mm;
+    background: #5D6D88;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 5.25mm) 100%, 5.25mm 100%);
+    pointer-events: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   strong { font-weight: 700; color: var(--text); }
   em { font-style: italic; }
   code {
@@ -277,6 +292,7 @@
 </head>
 <body>
 <div class="page">
+  <div class="page-top-trap" aria-hidden="true"></div>
   <header class="header">
     <div class="header-main">
       <div class="name">姓&nbsp;&nbsp;名</div>
