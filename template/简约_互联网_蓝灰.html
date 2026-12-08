@@ -105,7 +105,7 @@
   /* —— 顶栏：左姓名/意向/信息网格，右证件照 —— */
   .header {
     display: grid;
-    grid-template-columns: 1fr 28mm;
+    grid-template-columns: 1fr 33mm;
     column-gap: 12mm;
     align-items: start;
     margin-bottom: 18px;
@@ -176,8 +176,8 @@
   }
 
   .photo-frame {
-    width: 28mm;
-    height: 36mm;
+    width: 33mm;
+    height: 42.43mm; /* 33×36/28，保持原证件照比例 */
     border: 1.5px solid var(--photo-border);
     background: #fafbfc;
     color: var(--muted);
