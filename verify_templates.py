@@ -138,7 +138,11 @@ def compare_html_with_main(template_path):
             stderr=subprocess.DEVNULL
         ).decode('utf-8')
     except Exception as e:
-        return {'available': False, 'error': str(e)}
+        err = str(e)
+        # 新增模板在 main 上尚不存在，不能当作正文被改坏
+        if 'does not exist' in err or 'exists on disk, but not in' in err or 'non-zero exit status 128' in err:
+            return {'available': False, 'new_file': True, 'error': err}
+        return {'available': False, 'error': err}
     
     with open(template_path, 'r', encoding='utf-8') as f:
         current_html = f.read()
@@ -268,8 +272,11 @@ def verify_template(template_path):
             print(f"⚠️ 新增class: {comparison['classes_diff']}")
     else:
         err_msg = comparison.get('error', '未知')
-        print(f"❌ 无法获取main版本对比: {err_msg}")
-        issues.append('无main基准')
+        if comparison.get('new_file'):
+            print("ℹ️  新模板，跳过与 main 的正文对比")
+        else:
+            print(f"❌ 无法获取main版本对比: {err_msg}")
+            issues.append('无main基准')
     
     return {
         'passed': len(issues) == 0,

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>清新_互联网_粉简历模板</title>
+<style>
+  :root {
+    --primary:      #FF8C8C;
+    --primary-dark: #E56B6B;
+    --text:         #222222;
+    --muted:        #6b7280;
+    --divider:      #E5E7EB;
+    --bg:           #ffffff;
+    --paper:        #ffffff;
+    --tag-bg:       #FFF1F1;
+    /* 左侧装饰轨：对齐懒人1031 满高粉竖条比例（约 12mm） */
+    --rail:         12mm;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "思源黑体", "Microsoft YaHei", "微软雅黑",
+                 -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Hiragino Sans GB",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.85;
+    font-size: 13.5px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 18mm 16mm 18mm 28mm;
+    background: var(--paper);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+  .page::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--rail);
+    height: 297mm;
+    background: var(--primary);
+  }
+
+  @media screen {
+    html { background: #888; }
+    body { background: #888; padding: 20px; }
+    .page {
+      outline: 1.5px solid #555;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+    .page:last-child { margin-bottom: 0; }
+  }
+
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; }
+    .page {
+      outline: none;
+      box-shadow: none;
+      margin: 0;
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+    .section-title { break-after: avoid; }
+    .item { break-inside: avoid; }
+    .header { break-after: avoid; }
+  }
+
+  strong { font-weight: 700; color: var(--text); }
+  em { font-style: italic; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    background: var(--tag-bg);
+    padding: 0 0.28em;
+    font-size: 0.92em;
+  }
+  a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--primary); }
+  a:hover { opacity: 0.82; }
+  blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 8px;
+    color: var(--muted);
+    margin: 4px 0;
+  }
+
+  .header { margin-bottom: 20px; }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12mm;
+  }
+  .field {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    align-items: baseline;
+    border-bottom: 1px solid var(--text);
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .field-label { color: var(--text); }
+  .field-value { font-weight: 600; }
+  .intent {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 700;
+  }
+  .intent::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .section { margin-top: 28px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .section-title .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    flex: 0 0 16px;
+  }
+  .section-title .label { white-space: nowrap; }
+  .section-title .rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--primary);
+    position: relative;
+  }
+  .section-title .rule::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    transform: translateY(-50%);
+  }
+
+  .item { margin-top: 18px; }
+  .item-head {
+    display: grid;
+    grid-template-columns: 38mm 1fr auto auto;
+    column-gap: 8px;
+    align-items: baseline;
+    font-weight: 700;
+  }
+  .item-head.single {
+    grid-template-columns: 38mm 1fr auto;
+  }
+  .item-date { white-space: nowrap; }
+  .item-role { white-space: nowrap; }
+  .item-list {
+    margin-top: 8px;
+    color: var(--text);
+  }
+  .item-list > div {
+    padding-left: 14px;
+    text-indent: -14px;
+    margin-top: 7px;
+  }
+  .item-list > div::before {
+    content: ">";
+    color: var(--primary-dark);
+    margin-right: 6px;
+    font-weight: 700;
+  }
+  .honors, .hobbies {
+    padding-left: 2px;
+  }
+  .sep {
+    color: var(--primary-dark);
+    margin: 0 6px;
+    font-size: 0.85em;
+  }
+  .prefix { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="fields">
+      <div class="field"><span class="field-label">姓　　名：</span><span class="field-value">姓&nbsp;&nbsp;名</span></div>
+      <div class="field"><span class="field-label">电　　话：</span><span class="field-value">+86 XXX XXXX XXXX</span></div>
+      <div class="field"><span class="field-label">性　　别：</span><span class="field-value">X</span></div>
+      <div class="field"><span class="field-label">邮　　箱：</span><span class="field-value">name@example.com</span></div>
+      <div class="field"><span class="field-label">出生年月：</span><span class="field-value">XXXX.XX</span></div>
+      <div class="field"><span class="field-label">现　　居：</span><span class="field-value">某某市</span></div>
+    </div>
+    <div class="intent">求职意向：会计</div>
+  </header>
+
+  <section class="section">
+    <div class="section-title"><span class="dot"></span><span class="label">教育背景</span><span class="rule"></span></div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">某某大学</span>
+        <span class="item-extra">本科</span>
+        <span class="item-role">某某专业</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">主修课程</span>：财务会计、管理会计、审计学、税法、财务管理。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="dot"></span><span class="label">实习 / 工作经历</span><span class="rule"></span></div>
+    <div class="item">
+      <div class="item-head single">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">某某公司</span>
+        <span class="item-role">实习生</span>
+      </div>
+      <div class="item-list">
+        <div>协助整理凭证与账簿资料，核对基础数据并归档。</div>
+        <div>参与月度结算辅助工作，按清单完成抽凭与核对。</div>
+        <div>配合同事完成付款单据核对与交接记录。</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-head single">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">某某公司</span>
+        <span class="item-role">实习生</span>
+      </div>
+      <div class="item-list">
+        <div>协助审核日常报销单据，并按制度整理备查资料。</div>
+        <div>参与账务资料归档，保证文件分类清楚、便于查阅。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="dot"></span><span class="label">荣誉证书</span><span class="rule"></span></div>
+    <div class="honors">XXX 一等奖(XXXX)<span class="sep">◆</span>英语等级证书<span class="sep">◆</span>某某层次/荣誉</div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="dot"></span><span class="label">爱好特长</span><span class="rule"></span></div>
+    <div class="hobbies">阅读<span class="sep">●</span>摄影<span class="sep">●</span>音乐</div>
+  </section>
+</div>
+</body>
+</html>
