@@ -26,8 +26,8 @@
                  "PingFang SC", "Hiragino Sans GB",
                  "Helvetica Neue", Arial, sans-serif;
     color: var(--text);
-    line-height: 1.45;
-    font-size: 13px;
+    line-height: 1.85;
+    font-size: 13.5px;
     -webkit-font-smoothing: antialiased;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -83,7 +83,7 @@
   .banner {
     background: var(--primary-banner);
     color: var(--primary-banner-fg);
-    padding: 14mm 14mm 12mm 14mm;
+    padding: 18mm 14mm 16mm 14mm;
     display: grid;
     grid-template-columns: 1fr 32mm;
     column-gap: 10mm;
@@ -99,13 +99,13 @@
   }
   .banner-role {
     font-size: 14px;
-    margin-top: 6px;
+    margin-top: 8px;
     color: rgba(255,255,255,0.92);
   }
   .banner-contact {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 12.5px;
-    line-height: 1.7;
+    line-height: 1.85;
   }
   .banner-contact > span { white-space: nowrap; margin-right: 14px; }
   .photo-frame {
@@ -128,19 +128,19 @@
     grid-template-columns: 32% 1fr;
     column-gap: 8mm;
     align-items: start;
-    padding: 10mm 14mm 12mm 14mm;
+    padding: 16mm 14mm 18mm 14mm;
   }
   .col { min-width: 0; }
 
-  .section { margin-top: 8px; }
+  .section { margin-top: 24px; }
   .col > .section:first-child { margin-top: 0; }
   .section-title {
     font-size: 14px;
     font-weight: 700;
     color: var(--primary);
-    padding-bottom: 3px;
+    padding-bottom: 6px;
     border-bottom: 1.5px solid var(--primary);
-    margin-bottom: 8px;
+    margin-bottom: 14px;
   }
 
   .edu-date, .item-date {
@@ -148,12 +148,12 @@
     font-size: 12px;
     font-weight: 400;
   }
-  .edu-item { margin-bottom: 8px; }
-  .edu-date { margin-bottom: 1px; }
+  .edu-item { margin-bottom: 18px; }
+  .edu-date { margin-bottom: 3px; }
   .edu-school { font-weight: 700; }
   .edu-meta { color: var(--text); font-size: 12.5px; }
 
-  .item { margin-top: 8px; }
+  .item { margin-top: 20px; }
   .item:first-of-type { margin-top: 0; }
   .item-head {
     display: flex;
@@ -166,12 +166,12 @@
     color: var(--primary);
     font-weight: 700;
     font-size: 13px;
-    margin: 1px 0 2px;
+    margin: 4px 0 8px;
   }
   .item-list > div {
     padding-left: 12px;
     text-indent: -12px;
-    margin-top: 1px;
+    margin-top: 6px;
   }
   .item-list > div::before {
     content: "•";
@@ -183,12 +183,12 @@
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 10px 12px;
   }
   .tag {
     background: var(--tag-bg);
     color: var(--primary-dark);
-    padding: 2px 8px;
+    padding: 4px 10px;
     font-size: 12.5px;
     font-weight: 600;
   }
