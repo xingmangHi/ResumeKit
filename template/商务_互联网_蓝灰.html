@@ -239,7 +239,8 @@
 
   .item-head {
     display: grid;
-    grid-template-columns: 28% 1fr auto;
+    /* 左右两列等宽：日期左对齐、岗位右对齐，中栏机构因此落在页面水平中线（对齐参考图） */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
     column-gap: 10px;
     align-items: baseline;
     font-weight: 700;
@@ -254,6 +255,7 @@
   .item-org {
     min-width: 0;
     font-size: 13.5px;
+    text-align: center;
   }
   .item-role {
     color: var(--muted);
