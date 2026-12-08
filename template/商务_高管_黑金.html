@@ -10,7 +10,7 @@
     --ink:     #111111;   /* 近黑 */
     --text:    #333333;
     --muted:   #6b7280;
-    --divider: #c5a059;
+    --divider: #e5d5b5;   /* 章节横线：参考的淡香槟金细线 */
     --bg:      #ffffff;
     --paper:   #ffffff;
   }
@@ -69,21 +69,23 @@
     .header { break-after: avoid; }
   }
 
-  /* ========== 头部：左姓名 + 右金色职衔，联系行居中 ========== */
+  /* ========== 头部：姓名 + 金色职衔作为一组整体居中，联系行居中 ========== */
   .header {
     padding: 2px 0 12px;
   }
   .header-top {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
+    justify-content: center;
+    gap: 12px;
   }
   .name {
     font-size: 30px;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--ink);
-    letter-spacing: 8px;
+    letter-spacing: 4px;
+    /* 抵消 letter-spacing 在末字后的多余空隙，保证整组视觉居中 */
+    margin-right: -4px;
     line-height: 1.15;
     white-space: nowrap;
   }
@@ -92,8 +94,9 @@
     font-weight: 600;
     color: var(--primary);
     letter-spacing: 1.5px;
-    text-align: right;
+    text-align: left;
     line-height: 1.3;
+    white-space: nowrap;
   }
   .contact {
     margin-top: 10px;
@@ -120,7 +123,7 @@
   .section-title .rule {
     flex: 1;
     height: 0;
-    border-bottom: 1px solid var(--divider);
+    border-bottom: 0.5px solid var(--divider);
     min-width: 12px;
   }
   .section-title .titles {
@@ -130,19 +133,25 @@
   }
   .section-title .zh {
     display: block;
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 600;
     color: var(--ink);
-    letter-spacing: 3px;
+    letter-spacing: 4px;
+    margin-right: -4px;
+    font-family: "Noto Serif CJK SC", "Source Han Serif SC", "思源宋体",
+                 "Songti SC", "STSong", "SimSun", "宋体", serif;
   }
   .section-title .en {
     display: block;
-    margin-top: 2px;
+    margin-top: 6px;
     font-size: 9px;
     font-weight: 600;
     color: var(--primary);
-    letter-spacing: 2.5px;
+    letter-spacing: 3px;
+    margin-right: -3px;
     text-transform: uppercase;
+    font-family: "Times New Roman", Times, "Noto Serif", "Liberation Serif",
+                 "Songti SC", "SimSun", serif;
   }
 
   /* ========== 条目：左机构 | 中岗位 | 右日期 ========== */
@@ -163,7 +172,7 @@
     white-space: nowrap;
     color: var(--primary);
     font-weight: 600;
-    font-family: "Times New Roman", "Noto Serif", "Songti SC", serif;
+    font-family: "Times New Roman", Times, "Noto Serif", "Songti SC", serif;
     font-variant-numeric: tabular-nums;
   }
 
@@ -212,7 +221,7 @@
 <div class="page">
   <header class="header">
     <div class="header-top">
-      <div class="name">姓&nbsp;&nbsp;名</div>
+      <div class="name">姓名</div>
       <div class="title-line">高管 / 合伙人</div>
     </div>
     <div class="contact">
