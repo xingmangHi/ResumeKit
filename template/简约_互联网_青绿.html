@@ -248,11 +248,11 @@
   }
   .prefix { font-weight: 700; }
 
-  /* ③ 专业技能：2×2 能力水平进度条（纯 CSS，占位宽度表达水平） */
+  /* ③ 专业技能：能力水平进度条（纯 CSS，占位宽度表达水平），每行最多 4 条 */
   .skills {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 26px 36px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 20px;
     margin-top: 10px;
   }
   .skill-name {
