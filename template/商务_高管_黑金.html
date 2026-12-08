@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>商务_高管_黑金简历模板</title>
+<style>
+  /* ========== 主题色（曜石黑 + 香槟金，对齐懒人 1060 黑金高管意图） ========== */
+  :root {
+    --primary: #c5a059;   /* 香槟金 */
+    --ink:     #111111;   /* 近黑 */
+    --text:    #333333;
+    --muted:   #6b7280;
+    --divider: #c5a059;
+    --bg:      #ffffff;
+    --paper:   #ffffff;
+  }
+
+  /* ========== 打印：A4 ========== */
+  @page { size: A4 portrait; margin: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "思源黑体", "Microsoft YaHei", "微软雅黑",
+                 -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Hiragino Sans GB",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.45;
+    font-size: 12.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== 通用：固定 A4 纸张盒 ========== */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm;
+    background: var(--paper);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  /* ========== 屏幕：外装饰 ========== */
+  @media screen {
+    html { background: #888; }
+    body { background: #888; padding: 20px; }
+    .page {
+      outline: 1.5px solid #555;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+    .page:last-child { margin-bottom: 0; }
+  }
+
+  /* ========== 打印：移除外装饰 ========== */
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; }
+    .page {
+      outline: none;
+      box-shadow: none;
+      margin: 0;
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+    .section-title { break-after: avoid; }
+    .item { break-inside: avoid; }
+    .header { break-after: avoid; }
+  }
+
+  /* ========== 头部：左姓名 + 右金色职衔，联系行居中 ========== */
+  .header {
+    padding: 2px 0 12px;
+  }
+  .header-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .name {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 8px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .title-line {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    text-align: right;
+    line-height: 1.3;
+  }
+  .contact {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .contact > span { white-space: nowrap; }
+  .contact > span:not(:last-child)::after {
+    content: " | ";
+    margin: 0 10px;
+    color: var(--primary);
+  }
+
+  /* ========== 章节：居中中英标题 + 两侧金线 ========== */
+  .section { margin-top: 11px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+  .section-title .rule {
+    flex: 1;
+    height: 0;
+    border-bottom: 1px solid var(--divider);
+    min-width: 12px;
+  }
+  .section-title .titles {
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .section-title .zh {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 3px;
+  }
+  .section-title .en {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+
+  /* ========== 条目：左机构 | 中岗位 | 右日期 ========== */
+  .item { margin-top: 6px; }
+  .item + .item { margin-top: 8px; }
+  .item-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: baseline;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  .item-title { text-align: left;   white-space: nowrap; }
+  .item-mid   { text-align: center; }
+  .item-date  {
+    text-align: right;
+    white-space: nowrap;
+    color: var(--primary);
+    font-weight: 600;
+    font-family: "Times New Roman", "Noto Serif", "Songti SC", serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========== 子项列表（金方点） ========== */
+  .item-list { margin-top: 3px; padding-left: 2px; }
+  .item-list > div {
+    padding-left: 16px;
+    text-indent: -16px;
+    margin-top: 2px;
+    color: var(--text);
+  }
+  .item-list > div::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--primary);
+    margin-right: 9px;
+    vertical-align: 2px;
+  }
+
+  /* ========== 「：」前的文字加粗 ========== */
+  .prefix { font-weight: 700; color: var(--ink); }
+
+  /* ========== 技能 / 自评（金方点） ========== */
+  .dot-list > div {
+    margin-top: 3px;
+    padding-left: 16px;
+    text-indent: -16px;
+    color: var(--text);
+  }
+  .dot-list > div::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--primary);
+    margin-right: 9px;
+    vertical-align: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 第 1 页 ========== -->
+<div class="page">
+  <header class="header">
+    <div class="header-top">
+      <div class="name">姓&nbsp;&nbsp;名</div>
+      <div class="title-line">高管 / 合伙人</div>
+    </div>
+    <div class="contact">
+      <span>手机：+86 XXX XXXX XXXX</span>
+      <span>邮箱：name@example.com</span>
+      <span>意向：某某方向</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="titles">
+        <span class="zh">教育背景</span>
+        <span class="en">Education</span>
+      </span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某大学&nbsp;&nbsp;硕士</span>
+        <span class="item-mid">某某专业&nbsp;商学院</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">专业成绩</span>：GPA X.X/4（专业前 XX%）</div>
+        <div><span class="prefix">主修课程</span>：财务会计、公司金融、国际财务报告</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某大学&nbsp;&nbsp;本科</span>
+        <span class="item-mid">某某专业&nbsp;商学院</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">专业成绩</span>：GPA X.X/4（专业前 XX%）</div>
+        <div><span class="prefix">主修课程</span>：微观经济学、金融学、财务报表分析</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="titles">
+        <span class="zh">工作经历</span>
+        <span class="en">Experience</span>
+      </span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某公司</span>
+        <span class="item-mid">某某岗位&nbsp;XX 部门</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">账目核对</span>：协助进行账目核对与凭证录入，保障财务数据准确性，支撑报表编制。</div>
+        <div><span class="prefix">编制报表</span>：收集整理财务数据，计算关键指标与比率，确保报表准确及时。</div>
+        <div><span class="prefix">日常工作</span>：协助内部控制与风险评估，提出规范与改进建议。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某公司</span>
+        <span class="item-mid">某某岗位&nbsp;XX 部门</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">材料撰写</span>：参与撰写、修改多份业务说明书，核对关键财务数据与指标。</div>
+        <div><span class="prefix">尽职调查</span>：协助项目组尽职调查，核查关联交易与合规事项。</div>
+        <div><span class="prefix">日常工作</span>：整理公告与会议纪要，借助公开数据完成营销支持。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="titles">
+        <span class="zh">校园经历</span>
+        <span class="en">Campus</span>
+      </span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某大学志愿服务中心</span>
+        <span class="item-mid">秘书部&nbsp;秘书长</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">组织协调</span>：负责秘书部日常组织与跨部门协作，保障活动顺利推进。</div>
+        <div><span class="prefix">文件归档</span>：负责文件分类与存档，便于查询复用。</div>
+        <div><span class="prefix">培训指导</span>：组织新志愿者培训与例会，提升服务规范与质量。</div>
+        <div><span class="prefix">团队建设</span>：负责招聘、培训与激励，营造协作氛围并达成团队目标。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="titles">
+        <span class="zh">项目经历</span>
+        <span class="en">Projects</span>
+      </span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">xx项目</span>
+        <span class="item-mid">&nbsp;</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">企业分析</span>：分析财务状况，识别潜在风险，撰写研究报告 2 份。</div>
+        <div><span class="prefix">优化流程</span>：协助实施改进措施并跟踪效果。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="titles">
+        <span class="zh">个人技能</span>
+        <span class="en">Skills</span>
+      </span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="dot-list">
+      <div>熟练使用 Office 办公软件</div>
+      <div>掌握 Python、R、MATLAB 等分析工具；熟悉常用财务与数据平台</div>
+      <div>英语：CET-6 XXX、CET-4 XXX</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="titles">
+        <span class="zh">自我评价</span>
+        <span class="en">Summary</span>
+      </span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="dot-list">
+      <div>具备扎实的分析与数学基础，能快速理解财务问题并完成数据整理与报告撰写。</div>
+      <div>注重细节与数据准确性，具备跨部门协作意识与责任心。</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
