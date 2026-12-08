@@ -14,6 +14,11 @@
     --bg:           #ffffff;
     --paper:        #ffffff;
     --tag-bg:       #f0f9f8;
+    --node:         10px;
+    --rail-w:       1.5px;
+    --date-col:     18%;
+    --node-col:     14px;
+    --col-gap:      10px;
   }
 
   @page { size: A4 portrait; margin: 0; }
@@ -25,8 +30,8 @@
                  "PingFang SC", "Hiragino Sans GB",
                  "Helvetica Neue", Arial, sans-serif;
     color: var(--text);
-    line-height: 1.55;
-    font-size: 13px;
+    line-height: 1.95;
+    font-size: 14.5px;
     -webkit-font-smoothing: antialiased;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -35,7 +40,7 @@
   .page {
     width: 210mm;
     height: 297mm;
-    padding: 14mm 14mm 14mm 14mm;
+    padding: 12mm 13mm 14mm 13mm;
     background: var(--paper);
     margin: 0 auto;
     box-sizing: border-box;
@@ -86,9 +91,9 @@
 
   /* 抬头：姓名与意向同一基线，联系方式单独成行；无照片框 */
   .header {
-    padding-bottom: 12px;
+    padding-bottom: 18px;
     border-bottom: 1.5px solid var(--primary);
-    margin-bottom: 16px;
+    margin-bottom: 26px;
   }
   .name-row {
     display: flex;
@@ -116,12 +121,12 @@
     font-weight: 400;
   }
   .contact {
-    margin-top: 8px;
-    font-size: 12px;
+    margin-top: 10px;
+    font-size: 12.5px;
     color: var(--text);
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: 6px 18px;
     align-items: center;
   }
   .contact > span {
@@ -143,70 +148,84 @@
     height: 12px;
   }
 
-  .section { margin-top: 16px; }
+  .section { margin-top: 34px; }
+  .section:first-of-type { margin-top: 0; }
   .section-title {
     font-size: 14px;
     font-weight: 700;
     color: var(--primary);
     background: var(--primary-soft);
     border-left: 5px solid var(--primary);
-    padding: 5px 10px;
-    margin-bottom: 10px;
+    padding: 7px 12px;
+    margin-bottom: 16px;
   }
 
-  /* 时间轴：约 18% 日期列 / 轨 / 内容；灰轨 + 青绿空心圆 */
-  .item { margin-top: 12px; }
-  .item:first-of-type { margin-top: 0; }
-  .item-row {
+  /*
+   * ① 时间轴点和线：父级一条连续灰轨，空心圆圆心落在轨中线；
+   * 每条 item 仍是 日期 | 节点 | 正文 三列，纵向对齐。
+   * ② 平铺：靠加大条目/段距/区块距铺开，禁止 flex 拉满。
+   */
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    /* 与 item 网格第 2 列中线对齐：dateCol + colGap + nodeCol/2 - railW/2 */
+    left: calc(var(--date-col) + var(--col-gap) + (var(--node-col) / 2) - (var(--rail-w) / 2));
+    top: 6px;
+    bottom: 4px;
+    width: var(--rail-w);
+    background: var(--rail);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .item {
     display: grid;
-    grid-template-columns: 18% 14px 1fr;
-    column-gap: 8px;
-    align-items: stretch;
+    grid-template-columns: var(--date-col) var(--node-col) 1fr;
+    column-gap: var(--col-gap);
+    align-items: start;
+    position: relative;
+    z-index: 1;
   }
   .item-date {
     text-align: right;
     color: var(--primary);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.35;
-    padding-top: 1px;
+    padding-top: 2px;
     white-space: nowrap;
   }
   .rail {
     position: relative;
+    width: var(--node-col);
+    height: var(--node);
+    margin-top: 2px;
   }
-  .rail::before {
-    content: "";
+  .node {
     position: absolute;
     left: 50%;
     top: 0;
-    bottom: 0;
-    width: 1.5px;
-    background: var(--rail);
-    transform: translateX(-50%);
-  }
-  .item:last-child .rail::before { bottom: auto; height: 10px; }
-  .rail::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 4px;
-    width: 9px;
-    height: 9px;
+    width: var(--node);
+    height: var(--node);
     border: 2px solid var(--primary);
     border-radius: 50%;
     background: var(--paper);
     transform: translateX(-50%);
-    z-index: 1;
+    box-sizing: border-box;
   }
-  .item-body { min-width: 0; padding-bottom: 10px; }
-  .item:last-child .item-body { padding-bottom: 0; }
+  .item-body { min-width: 0; }
   .item-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 8px;
     font-weight: 700;
+    line-height: 1.35;
   }
   .item-title { min-width: 0; }
   .item-role {
@@ -215,11 +234,11 @@
     white-space: nowrap;
     font-size: 12.5px;
   }
-  .item-list { margin-top: 5px; }
+  .item-list { margin-top: 12px; }
   .item-list > div {
     padding-left: 12px;
     text-indent: -12px;
-    margin-top: 4px;
+    margin-top: 11px;
   }
   .item-list > div::before {
     content: "▪";
@@ -229,21 +248,31 @@
   }
   .prefix { font-weight: 700; }
 
-  /* 技能：标签，非进度条 */
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    margin-top: 4px;
+  /* ③ 专业技能：2×2 能力水平进度条（纯 CSS，占位宽度表达水平） */
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 36px;
+    margin-top: 10px;
   }
-  .tag {
-    background: var(--tag-bg);
-    color: var(--primary-dark);
-    border: 1px solid var(--primary);
-    border-radius: 2px;
-    padding: 3px 10px;
-    font-size: 12.5px;
+  .skill-name {
+    font-size: 13px;
     font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .skill-track {
+    width: 100%;
+    height: 12px;
+    background: var(--rail);
+    overflow: hidden;
+  }
+  .skill-fill {
+    display: block;
+    height: 100%;
+    background: var(--primary);
   }
 </style>
 </head>
@@ -273,10 +302,10 @@
 
   <section class="section">
     <div class="section-title">工作经历</div>
-    <div class="item">
-      <div class="item-row">
+    <div class="timeline">
+      <div class="item">
         <div class="item-date">XXXX.XX - XXXX.XX</div>
-        <div class="rail"></div>
+        <div class="rail" aria-hidden="true"><span class="node"></span></div>
         <div class="item-body">
           <div class="item-head">
             <span class="item-title">某某公司</span>
@@ -289,11 +318,9 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="item">
-      <div class="item-row">
+      <div class="item">
         <div class="item-date">XXXX.XX - XXXX.XX</div>
-        <div class="rail"></div>
+        <div class="rail" aria-hidden="true"><span class="node"></span></div>
         <div class="item-body">
           <div class="item-head">
             <span class="item-title">某某公司</span>
@@ -310,10 +337,10 @@
 
   <section class="section">
     <div class="section-title">项目经验</div>
-    <div class="item">
-      <div class="item-row">
+    <div class="timeline">
+      <div class="item">
         <div class="item-date">XXXX.XX - XXXX.XX</div>
-        <div class="rail"></div>
+        <div class="rail" aria-hidden="true"><span class="node"></span></div>
         <div class="item-body">
           <div class="item-head">
             <span class="item-title">xx项目</span>
@@ -330,10 +357,10 @@
 
   <section class="section">
     <div class="section-title">教育背景</div>
-    <div class="item">
-      <div class="item-row">
+    <div class="timeline">
+      <div class="item">
         <div class="item-date">XXXX.XX - XXXX.XX</div>
-        <div class="rail"></div>
+        <div class="rail" aria-hidden="true"><span class="node"></span></div>
         <div class="item-body">
           <div class="item-head">
             <span class="item-title">某某大学&nbsp;&nbsp;某某专业（某某方向）</span>
@@ -349,11 +376,23 @@
 
   <section class="section">
     <div class="section-title">专业技能</div>
-    <div class="tags">
-      <span class="tag">需求分析与文档</span>
-      <span class="tag">原型与交互</span>
-      <span class="tag">数据分析</span>
-      <span class="tag">项目协同</span>
+    <div class="skills">
+      <div class="skill">
+        <div class="skill-name">需求分析与文档</div>
+        <div class="skill-track"><span class="skill-fill" style="width:90%"></span></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">原型与交互</div>
+        <div class="skill-track"><span class="skill-fill" style="width:85%"></span></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">数据分析</div>
+        <div class="skill-track"><span class="skill-fill" style="width:80%"></span></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">项目协同</div>
+        <div class="skill-track"><span class="skill-fill" style="width:75%"></span></div>
+      </div>
     </div>
   </section>
 </div>
