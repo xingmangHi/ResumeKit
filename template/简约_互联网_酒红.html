@@ -83,7 +83,17 @@
     margin: 4px 0;
   }
 
-  .header { margin-bottom: 22px; }
+  .header {
+    padding-bottom: 24px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #1f2937;
+  }
+  .header-title-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
   .name {
     font-size: 30px;
     font-weight: 700;
@@ -94,10 +104,10 @@
     color: var(--primary);
     font-size: 13px;
     font-weight: 700;
-    margin-top: 8px;
+    letter-spacing: 0.5px;
   }
   .contact {
-    margin-top: 8px;
+    margin-top: 22px;
     font-size: 12px;
     color: var(--muted);
   }
@@ -105,7 +115,7 @@
 
   .block {
     display: grid;
-    grid-template-columns: 28mm 1fr;
+    grid-template-columns: 34mm 1fr;
     column-gap: 8mm;
     align-items: start;
     margin-top: 22px;
@@ -114,22 +124,22 @@
     padding-top: 1px;
   }
   .nav-en {
-    font-size: 9px;
-    letter-spacing: 1.2px;
+    font-size: 10.5px;
+    letter-spacing: 1.6px;
     color: var(--muted);
     text-transform: uppercase;
     line-height: 1.2;
   }
   .nav-zh {
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
-    margin-top: 4px;
+    margin-top: 6px;
   }
   .nav-line {
-    width: 16px;
-    height: 2px;
+    width: 32mm;
+    height: 3px;
     background: var(--primary);
-    margin-top: 8px;
+    margin-bottom: 10px;
   }
   .block-body { min-width: 0; }
 
@@ -192,8 +202,10 @@
 <body>
 <div class="page">
   <header class="header">
-    <div class="name">姓&nbsp;&nbsp;名</div>
-    <div class="role">求职意向：战略咨询</div>
+    <div class="header-title-row">
+      <div class="name">姓&nbsp;&nbsp;名</div>
+      <div class="role">求职意向：战略咨询</div>
+    </div>
     <div class="contact">
       <span>+86 XXX XXXX XXXX</span>
       <span>name@example.com</span>
@@ -203,9 +215,9 @@
 
   <section class="block">
     <div class="nav-title section-title">
+      <div class="nav-line"></div>
       <div class="nav-en">Profile</div>
       <div class="nav-zh">个人简介</div>
-      <div class="nav-line"></div>
     </div>
     <div class="block-body summary">
       关注企业增长与数字化转型相关课题，能把调研、方案与落地节奏写清楚，并与业务同事协同推进。
@@ -214,9 +226,9 @@
 
   <section class="block">
     <div class="nav-title section-title">
+      <div class="nav-line"></div>
       <div class="nav-en">Skills</div>
       <div class="nav-zh">专业技能</div>
-      <div class="nav-line"></div>
     </div>
     <div class="block-body skills">
       <div>增长策略梳理</div>
@@ -230,9 +242,9 @@
 
   <section class="block">
     <div class="nav-title section-title">
+      <div class="nav-line"></div>
       <div class="nav-en">Experience</div>
       <div class="nav-zh">工作经历</div>
-      <div class="nav-line"></div>
     </div>
     <div class="block-body">
       <div class="item">
@@ -263,9 +275,9 @@
 
   <section class="block">
     <div class="nav-title section-title">
+      <div class="nav-line"></div>
       <div class="nav-en">Education</div>
       <div class="nav-zh">教育背景</div>
-      <div class="nav-line"></div>
     </div>
     <div class="block-body">
       <div class="item">
