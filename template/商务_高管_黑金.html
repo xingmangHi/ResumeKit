@@ -226,6 +226,16 @@
   /* ========== 「：」前的文字加粗 ========== */
   .prefix { font-weight: 700; color: var(--ink); }
 
+  /* ========== 工作经历 / 项目经历的要点正文：对齐懒人 1060
+     整行（含「：」前标签）中灰 #444444、常规字重；要点符号为小金色菱形（教育背景等仍为金方点） ========== */
+  .section-ref-body .item-list > div { color: #444444; }
+  .section-ref-body .item-list .prefix { font-weight: 400; color: #444444; }
+  .section-ref-body .item-list > div::before {
+    width: 6px;
+    height: 6px;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
   /* ========== 技能 / 自评（金方点） ========== */
   .dot-list > div {
     margin-top: 3px;
@@ -301,7 +311,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-ref-body">
     <div class="section-title">
       <span class="rule" aria-hidden="true"></span>
       <span class="titles">
@@ -338,7 +348,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-ref-body">
     <div class="section-title">
       <span class="rule" aria-hidden="true"></span>
       <span class="titles">
