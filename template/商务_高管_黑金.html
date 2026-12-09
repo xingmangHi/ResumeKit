@@ -236,6 +236,17 @@
     clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 
+  /* ========== 教育背景的说明行：对齐懒人 1060
+     无要点符号；整行（含「：」前标签）中灰 #444444、常规字重；
+     左缘对齐第二行学位/专业 .item-sub（学校名前的深色圆点、第二行、右侧日期不变） ========== */
+  .section-edu-body .item-list > div {
+    padding-left: 0;
+    text-indent: 0;
+    color: #444444;
+  }
+  .section-edu-body .item-list > div::before { content: none; }
+  .section-edu-body .item-list .prefix { font-weight: 400; color: #444444; }
+
   /* ========== 技能 / 自评（金方点） ========== */
   .dot-list > div {
     margin-top: 3px;
@@ -276,7 +287,7 @@
     </div>
   </header>
 
-  <section class="section">
+  <section class="section section-edu-body">
     <div class="section-title">
       <span class="rule" aria-hidden="true"></span>
       <span class="titles">
