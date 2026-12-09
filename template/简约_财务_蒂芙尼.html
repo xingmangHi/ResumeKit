@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简约_财务_蒂芙尼简历模板</title>
+<style>
+  /* ========== 主题色（蒂芙尼蓝，对齐懒人 1047 蒂芙尼蓝居中意图） ========== */
+  :root {
+    --primary: #00b4b6;   /* 蒂芙尼蓝：职位、章节短横线、要点菱形、技能间隔点 */
+    --ink:     #2c3e50;   /* 深石板蓝：姓名、章节标题、机构/学校名 */
+    --text:    #555555;   /* 正文灰 */
+    --muted:   #666666;   /* 联系行灰 */
+    --divider: #e1e1e1;   /* 联系行竖线 */
+    --bg:      #ffffff;
+    --paper:   #ffffff;
+    --bullet:  #333333;   /* 机构/学校前的深色实心圆点 */
+    --date:    #888888;   /* 右侧日期：比正文更浅的灰 */
+    --skill:   #2c3e50;   /* 专业技能文字 */
+    --bullet-slot: 16px;  /* 圆点 5px + 间距 ≈ 第二行缩进量 */
+  }
+
+  /* ========== 打印：A4 ========== */
+  @page { size: A4 portrait; margin: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "思源黑体", "Microsoft YaHei", "微软雅黑",
+                 -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Hiragino Sans GB",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== 通用：固定 A4 纸张盒 ========== */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 12mm 12mm;
+    background: var(--paper);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  /* ========== 屏幕：外装饰 ========== */
+  @media screen {
+    html { background: #888; }
+    body { background: #888; padding: 20px; }
+    .page {
+      outline: 1.5px solid #555;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+    .page:last-child { margin-bottom: 0; }
+  }
+
+  /* ========== 打印：移除外装饰 ========== */
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; }
+    .page {
+      outline: none;
+      box-shadow: none;
+      margin: 0;
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+    .section-title { break-after: avoid; }
+    .item { break-inside: avoid; }
+    .header { break-after: avoid; }
+  }
+
+  /* ========== 头部：姓名 + 蒂芙尼蓝职位同一行，整组居中；联系行居中 ========== */
+  .header { padding: 0 0 0; }
+  .header-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+  }
+  .name {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 6px;
+    margin-right: -6px;   /* 抵消末字后的字距，保证整组视觉居中 */
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .title-line {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .contact {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .contact > span { white-space: nowrap; }
+  .contact > span:not(:last-child)::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 12px;
+    background: var(--divider);
+    margin: 0 18px;
+    vertical-align: -1px;
+  }
+
+  /* ========== 章节：居中标题 + 下方短蒂芙尼蓝粗横线（无英文副标题、无两侧通栏线） ========== */
+  .section { margin-top: 34px; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .section-title .zh {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 3px;
+    margin-right: -3px;
+    line-height: 1.2;
+  }
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 3px;
+    margin: 14px auto 0;
+    background: var(--primary);
+  }
+
+  /* ========== 个人简介：灰色、左对齐、无项目符号，左缘对齐机构名文字 ========== */
+  .intro {
+    padding-left: var(--bullet-slot);
+    color: var(--text);
+  }
+  .intro > div + div { margin-top: 4px; }
+
+  /* ========== 专业技能：居中，项目之间用蒂芙尼蓝间隔点「·」，无列表圆点 ========== */
+  .skills {
+    text-align: center;
+    color: var(--skill);
+    line-height: 2;
+  }
+  .skills .sk { white-space: nowrap; }
+  .skills .sep {
+    color: var(--primary);
+    margin: 0 12px;
+  }
+
+  /* ========== 条目：上下叠放（参考懒人 1047）
+     第一行：• 机构/学校（深色实心圆点）            日期（浅灰，右侧）
+     第二行：  岗位 / 学位 | 专业（蒂芙尼蓝，缩进对齐第一行文字）
+     其后：    ◆ 灰色正文要点（工作经历）/ 灰色说明行（教育背景，无符号） ========== */
+  .item { margin-top: 0; }
+  .item + .item { margin-top: 30px; }
+  .item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .item-title {
+    position: relative;
+    text-align: left;
+    padding-left: var(--bullet-slot);
+    white-space: nowrap;
+  }
+  .item-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 50%;
+    background: var(--bullet);
+  }
+  .item-date {
+    flex: 0 0 auto;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--date);
+    font-weight: 400;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .item-sub {
+    margin-top: 8px;
+    padding-left: var(--bullet-slot);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  /* ========== 工作经历要点：小蒂芙尼蓝菱形 + 灰色常规字重正文 ========== */
+  .item-list { margin-top: 14px; padding-left: var(--bullet-slot); }
+  .item-list > div {
+    padding-left: 20px;
+    text-indent: -20px;
+    margin-top: 6px;
+    color: var(--text);
+  }
+  .item-list > div:first-child { margin-top: 0; }
+  .item-list > div::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    margin-right: 12px;
+    vertical-align: 1px;
+  }
+  .item-list .prefix { font-weight: 400; color: var(--text); }
+
+  /* ========== 教育背景说明行：无菱形、无方块，灰色，左缘对齐第二行学位 | 专业 ========== */
+  .section-edu .item-list { margin-top: 14px; }
+  .section-edu .item-list > div {
+    padding-left: 0;
+    text-indent: 0;
+  }
+  .section-edu .item-list > div::before { content: none; }
+</style>
+</head>
+<body>
+
+<!-- ========== 第 1 页 ========== -->
+<div class="page">
+  <header class="header">
+    <div class="header-top">
+      <div class="name">姓&nbsp;&nbsp;名</div>
+      <div class="title-line">某某职位</div>
+    </div>
+    <div class="contact">
+      <span>手机：+86 XXX XXXX XXXX</span>
+      <span>邮箱：name@example.com</span>
+      <span>某某市</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title"><span class="zh">个人简介</span></div>
+    <div class="intro">
+      <div>具备扎实的分析与数学基础，能快速理解财务问题并完成数据整理与报告撰写。</div>
+      <div>注重细节与数据准确性，具备跨部门协作意识与责任心。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="zh">专业技能</span></div>
+    <div class="skills">
+      <div><span class="sk">熟练使用 Office 办公软件</span><span class="sep">·</span><span class="sk">掌握 Python、R、MATLAB 等分析工具</span><span class="sep">·</span><span class="sk">熟悉常用财务与数据平台</span></div>
+      <div><span class="sk">英语：CET-6 XXX、CET-4 XXX</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><span class="zh">工作经历</span></div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某公司</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-sub">某某岗位</div>
+      <div class="item-list">
+        <div><span class="prefix">账目核对</span>：协助进行账目核对与凭证录入，保障财务数据准确性，支撑报表编制。</div>
+        <div><span class="prefix">编制报表</span>：收集整理财务数据，计算关键指标与比率，确保报表准确及时。</div>
+        <div><span class="prefix">日常工作</span>：协助内部控制与风险评估，提出规范与改进建议。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某公司</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-sub">某某岗位</div>
+      <div class="item-list">
+        <div><span class="prefix">材料撰写</span>：参与撰写、修改多份业务说明书，核对关键财务数据与指标。</div>
+        <div><span class="prefix">尽职调查</span>：协助项目组尽职调查，核查关联交易与合规事项。</div>
+        <div><span class="prefix">日常工作</span>：整理公告与会议纪要，借助公开数据完成营销支持。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-edu">
+    <div class="section-title"><span class="zh">教育背景</span></div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">某某大学</span>
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+      </div>
+      <div class="item-sub">本科&nbsp;|&nbsp;某某专业</div>
+      <div class="item-list">
+        <div><span class="prefix">专业成绩</span>：GPA X.X/4（专业前 XX%）；<span class="prefix">主修课程</span>：财务会计、公司金融、国际财务报告。</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
