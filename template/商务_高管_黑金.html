@@ -13,6 +13,9 @@
     --divider: #e5d5b5;   /* 章节横线：参考的淡香槟金细线 */
     --bg:      #ffffff;
     --paper:   #ffffff;
+    --bullet:  #222222;   /* 机构条目前的深色实心圆点 */
+    --subtext: #666666;   /* 第二行职位/专业：比机构淡的灰色 */
+    --bullet-slot: 16px;  /* 圆点 5.5px + 间距 ≈ 第二行缩进量 */
   }
 
   /* ========== 打印：A4 ========== */
@@ -154,20 +157,46 @@
                  "Songti SC", "SimSun", serif;
   }
 
-  /* ========== 条目：左机构 | 中岗位 | 右日期 ========== */
-  .item { margin-top: 6px; }
-  .item + .item { margin-top: 8px; }
+  /* ========== 条目：上下叠放（参考懒人 1060）
+     第一行：• 机构/学校（深色实心圆点）            日期（金色，右侧）
+     第二行：  职位/专业（灰色，缩进对齐第一行文字） ========== */
+  .item { margin-top: 8px; }
+  .item + .item { margin-top: 12px; }
   .item-head {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    display: flex;
     align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
     font-weight: 700;
     color: var(--ink);
+    font-size: 13.5px;
+  }
+  .item-title {
+    position: relative;
+    text-align: left;
+    padding-left: var(--bullet-slot);
+    white-space: nowrap;
+  }
+  .item-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 5.5px;
+    height: 5.5px;
+    margin-top: -2.75px;
+    border-radius: 50%;
+    background: var(--bullet);
+  }
+  .item-sub {
+    margin-top: 4px;
+    padding-left: var(--bullet-slot);
+    color: var(--subtext);
+    font-weight: 400;
     font-size: 12.5px;
   }
-  .item-title { text-align: left;   white-space: nowrap; }
-  .item-mid   { text-align: center; }
   .item-date  {
+    flex: 0 0 auto;
     text-align: right;
     white-space: nowrap;
     color: var(--primary);
@@ -177,7 +206,7 @@
   }
 
   /* ========== 子项列表（金方点） ========== */
-  .item-list { margin-top: 3px; padding-left: 2px; }
+  .item-list { margin-top: 6px; padding-left: var(--bullet-slot); }
   .item-list > div {
     padding-left: 16px;
     text-indent: -16px;
@@ -203,6 +232,12 @@
     padding-left: 16px;
     text-indent: -16px;
     color: var(--text);
+  }
+  /* 核心专长：参考的左右两列要点（按行排：左、右、左） */
+  .dot-list.cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
   }
   .dot-list > div::before {
     content: "";
@@ -243,10 +278,10 @@
 
     <div class="item">
       <div class="item-head">
-        <span class="item-title">某某大学&nbsp;&nbsp;硕士</span>
-        <span class="item-mid">某某专业&nbsp;商学院</span>
+        <span class="item-title">某某大学</span>
         <span class="item-date">XXXX.XX - XXXX.XX</span>
       </div>
+      <div class="item-sub">硕士&nbsp;&nbsp;某某专业&nbsp;商学院</div>
       <div class="item-list">
         <div><span class="prefix">专业成绩</span>：GPA X.X/4（专业前 XX%）</div>
         <div><span class="prefix">主修课程</span>：财务会计、公司金融、国际财务报告</div>
@@ -255,10 +290,10 @@
 
     <div class="item">
       <div class="item-head">
-        <span class="item-title">某某大学&nbsp;&nbsp;本科</span>
-        <span class="item-mid">某某专业&nbsp;商学院</span>
+        <span class="item-title">某某大学</span>
         <span class="item-date">XXXX.XX - XXXX.XX</span>
       </div>
+      <div class="item-sub">本科&nbsp;&nbsp;某某专业&nbsp;商学院</div>
       <div class="item-list">
         <div><span class="prefix">专业成绩</span>：GPA X.X/4（专业前 XX%）</div>
         <div><span class="prefix">主修课程</span>：微观经济学、金融学、财务报表分析</div>
@@ -279,9 +314,9 @@
     <div class="item">
       <div class="item-head">
         <span class="item-title">某某公司</span>
-        <span class="item-mid">某某岗位&nbsp;XX 部门</span>
         <span class="item-date">XXXX.XX - XXXX.XX</span>
       </div>
+      <div class="item-sub">某某岗位&nbsp;XX 部门</div>
       <div class="item-list">
         <div><span class="prefix">账目核对</span>：协助进行账目核对与凭证录入，保障财务数据准确性，支撑报表编制。</div>
         <div><span class="prefix">编制报表</span>：收集整理财务数据，计算关键指标与比率，确保报表准确及时。</div>
@@ -292,38 +327,13 @@
     <div class="item">
       <div class="item-head">
         <span class="item-title">某某公司</span>
-        <span class="item-mid">某某岗位&nbsp;XX 部门</span>
         <span class="item-date">XXXX.XX - XXXX.XX</span>
       </div>
+      <div class="item-sub">某某岗位&nbsp;XX 部门</div>
       <div class="item-list">
         <div><span class="prefix">材料撰写</span>：参与撰写、修改多份业务说明书，核对关键财务数据与指标。</div>
         <div><span class="prefix">尽职调查</span>：协助项目组尽职调查，核查关联交易与合规事项。</div>
         <div><span class="prefix">日常工作</span>：整理公告与会议纪要，借助公开数据完成营销支持。</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-title">
-      <span class="rule" aria-hidden="true"></span>
-      <span class="titles">
-        <span class="zh">校园经历</span>
-        <span class="en">Campus</span>
-      </span>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <span class="item-title">某某大学志愿服务中心</span>
-        <span class="item-mid">秘书部&nbsp;秘书长</span>
-        <span class="item-date">XXXX.XX - XXXX.XX</span>
-      </div>
-      <div class="item-list">
-        <div><span class="prefix">组织协调</span>：负责秘书部日常组织与跨部门协作，保障活动顺利推进。</div>
-        <div><span class="prefix">文件归档</span>：负责文件分类与存档，便于查询复用。</div>
-        <div><span class="prefix">培训指导</span>：组织新志愿者培训与例会，提升服务规范与质量。</div>
-        <div><span class="prefix">团队建设</span>：负责招聘、培训与激励，营造协作氛围并达成团队目标。</div>
       </div>
     </div>
   </section>
@@ -341,7 +351,6 @@
     <div class="item">
       <div class="item-head">
         <span class="item-title">xx项目</span>
-        <span class="item-mid">&nbsp;</span>
         <span class="item-date">XXXX.XX - XXXX.XX</span>
       </div>
       <div class="item-list">
@@ -355,12 +364,12 @@
     <div class="section-title">
       <span class="rule" aria-hidden="true"></span>
       <span class="titles">
-        <span class="zh">个人技能</span>
-        <span class="en">Skills</span>
+        <span class="zh">核心专长</span>
+        <span class="en">Core Competencies</span>
       </span>
       <span class="rule" aria-hidden="true"></span>
     </div>
-    <div class="dot-list">
+    <div class="dot-list cols-2">
       <div>熟练使用 Office 办公软件</div>
       <div>掌握 Python、R、MATLAB 等分析工具；熟悉常用财务与数据平台</div>
       <div>英语：CET-6 XXX、CET-4 XXX</div>
