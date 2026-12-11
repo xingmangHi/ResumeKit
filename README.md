@@ -34,7 +34,7 @@
 
 ### 环境要求
 
-- 任意现代浏览器(Chrome / Edge / Firefox / Safari 任一)
+- 任意现代浏览器(Chrome / Edge / Firefox 任一)
 - 任意文本编辑器(VSCode / Sublime / 记事本都行)
 - 无需 Node.js、无需 Python、无需任何构建工具
 
