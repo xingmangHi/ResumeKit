@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>商务_互联网_蓝灰简历模板</title>
+<style>
+  :root {
+    --primary:       #5B7793;
+    --primary-dark:  #4A647C;
+    --accent:        #C2A379;
+    --accent-soft:   #E8D9C4;
+    --text:          #222222;
+    --muted:         #6b7280;
+    --divider:       #D5DEE7;
+    --bg:            #ffffff;
+    --paper:         #ffffff;
+    --tag-bg:        #F3F6F9;
+    --bullet:        #8A9AAB;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "思源黑体", "Microsoft YaHei", "微软雅黑",
+                 -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Hiragino Sans GB",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 13.5px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 12mm 14mm 13mm 14mm;
+    background: var(--paper);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+    position: relative;
+  }
+
+  @media screen {
+    html { background: #888; }
+    body { background: #888; padding: 20px; }
+    .page {
+      outline: 1.5px solid #555;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+    .page:last-child { margin-bottom: 0; }
+  }
+
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; }
+    .page {
+      outline: none;
+      box-shadow: none;
+      margin: 0;
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+    .section-head { break-after: avoid; }
+    .item { break-inside: avoid; }
+    .header { break-after: avoid; }
+  }
+
+  strong { font-weight: 700; color: var(--text); }
+  em { font-style: italic; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    background: var(--tag-bg);
+    padding: 0 0.28em;
+    font-size: 0.92em;
+  }
+  a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--primary); }
+  a:hover { opacity: 0.82; }
+  blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 8px;
+    color: var(--muted);
+    margin: 4px 0;
+  }
+
+  /* —— 顶栏：个人简历 + 标语 + 圆形图标 —— */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 16px;
+    padding-bottom: 10px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .doc-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: 4px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .title-divider {
+    width: 1.5px;
+    height: 28px;
+    background: var(--divider);
+    flex-shrink: 0;
+  }
+  .slogan-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+  }
+  .slogan-zh {
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    line-height: 1.35;
+  }
+  .slogan-en {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.8px;
+    line-height: 1.3;
+  }
+  .header-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 2px;
+  }
+  .icon-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-circle svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* 厚蓝灰 + 细金线双色条 */
+  .dual-bar {
+    margin-top: 2px;
+    margin-bottom: 18px;
+  }
+  .dual-bar-primary {
+    height: 5px;
+    background: var(--primary);
+  }
+  .dual-bar-accent {
+    height: 2px;
+    background: var(--accent);
+    margin-top: 2px;
+  }
+
+  /* —— 章节：切角色块标题 + 底部分割线 —— */
+  .section { margin-top: 16px; }
+  .section:first-of-type { margin-top: 0; }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .section-title {
+    display: inline-block;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    padding: 8px 22px 8px 14px;
+    /* 右侧切角：上直角、右下斜切，呈档案签/ribbon */
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+  .section-rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--primary);
+    opacity: 0.55;
+    margin-bottom: 0;
+    align-self: flex-end;
+    min-width: 12px;
+  }
+  /* —— 基本信息两列网格 —— */
+  .basics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+    row-gap: 7px;
+  }
+  .basics-row {
+    display: grid;
+    grid-template-columns: 5.2em 1fr;
+    column-gap: 6px;
+    align-items: baseline;
+    min-width: 0;
+  }
+  .basics-label {
+    color: var(--muted);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .basics-value {
+    color: var(--text);
+    font-size: 13px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* —— 经历条目：日期 | 机构 | 岗位 —— */
+  .item { margin-top: 12px; }
+  .item:first-of-type { margin-top: 0; }
+
+  .item-head {
+    display: grid;
+    /* 左右两列等宽：日期左对齐、岗位右对齐，中栏机构因此落在页面水平中线（对齐参考图） */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: baseline;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .item-date {
+    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .item-org {
+    min-width: 0;
+    font-size: 13.5px;
+    text-align: center;
+  }
+  .item-role {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .item-list { margin-top: 6px; }
+  .item-list > div {
+    padding-left: 14px;
+    text-indent: -14px;
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .item-list > div::before {
+    content: "●";
+    color: var(--bullet);
+    font-size: 0.55em;
+    margin-right: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+  .prefix { font-weight: 700; }
+
+  .skills-block {
+    color: var(--text);
+    font-size: 13px;
+  }
+  .skills-block p + p { margin-top: 6px; }
+  .skills-block .label {
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="header-left">
+      <div class="doc-title">个人简历</div>
+      <span class="title-divider" aria-hidden="true"></span>
+      <div class="slogan-wrap">
+        <div class="slogan-zh">严谨务实，精益求精。</div>
+        <div class="slogan-en">Personal Resume</div>
+      </div>
+    </div>
+    <div class="header-icons" aria-hidden="true">
+      <!-- 教育 -->
+      <span class="icon-circle" title="教育">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+          <path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/>
+        </svg>
+      </span>
+      <!-- 经历 -->
+      <span class="icon-circle" title="经历">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"/>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        </svg>
+      </span>
+      <!-- 技能 -->
+      <span class="icon-circle" title="技能">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+          <path d="M2 2l7.586 7.586"/>
+          <circle cx="11" cy="11" r="2"/>
+        </svg>
+      </span>
+    </div>
+  </header>
+
+  <div class="dual-bar" aria-hidden="true">
+    <div class="dual-bar-primary"></div>
+    <div class="dual-bar-accent"></div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">基本信息</div>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="basics">
+      <div class="basics-row">
+        <span class="basics-label">姓　　名</span>
+        <span class="basics-value">姓&nbsp;&nbsp;名</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">出生年月</span>
+        <span class="basics-value">XXXX.XX</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">电　　话</span>
+        <span class="basics-value">+86 XXX XXXX XXXX</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">性　　别</span>
+        <span class="basics-value">X</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">邮　　箱</span>
+        <span class="basics-value">name@example.com</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">学　　历</span>
+        <span class="basics-value">本科</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">地　　址</span>
+        <span class="basics-value">某某市某某区</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">工作年限</span>
+        <span class="basics-value">X 年</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">求职意向</span>
+        <span class="basics-value">某某岗位</span>
+      </div>
+      <div class="basics-row">
+        <span class="basics-label">期望薪资</span>
+        <span class="basics-value">面议</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">教育背景</div>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">某某大学</span>
+        <span class="item-role">某某专业（本科）</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">主修课程</span>：数据结构、操作系统、计算机网络、软件工程、项目管理。</div>
+        <div><span class="prefix">在校荣誉</span>：XXX 一等奖(XXXX)；某某层次/荣誉。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">工作经历</div>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">某某公司</span>
+        <span class="item-role">某某岗位</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">业务推进</span>：负责 xx 业务模块的规划与落地，协同跨部门按期交付。</div>
+        <div><span class="prefix">流程优化</span>：梳理关键流程与指标口径，输出可复用的执行规范。</div>
+        <div><span class="prefix">结果复盘</span>：跟踪阶段目标完成情况，形成复盘报告支撑决策。</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">某某公司</span>
+        <span class="item-role">某某岗位</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">项目协同</span>：参与 xx 项目从需求到上线的全流程跟进。</div>
+        <div><span class="prefix">文档沉淀</span>：编写方案与操作说明，降低团队协作成本。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">项目经历</div>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">xx项目</span>
+        <span class="item-role">项目负责人</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">方案设计</span>：明确目标用户与验收口径，拆解里程碑与资源安排。</div>
+        <div><span class="prefix">落地结果</span>：协调多方完成上线，并跟进首期效果与迭代清单。</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-org">xx活动</span>
+        <span class="item-role">核心成员</span>
+      </div>
+      <div class="item-list">
+        <div><span class="prefix">组织执行</span>：负责活动筹备、现场协调与物料统筹。</div>
+        <div><span class="prefix">效果总结</span>：整理数据与反馈，输出可复用的执行手册。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">技能证书</div>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="skills-block">
+      <p><span class="label">语言能力</span>：英语 CET-4 / CET-6；读写流畅，可进行基础商务沟通。</p>
+      <p><span class="label">办公技能</span>：熟练使用 Microsoft Office（Word / Excel / PowerPoint）；熟悉基础数据分析与图表呈现。</p>
+      <p><span class="label">其他证书</span>：XXX 一等奖(XXXX)；全国计算机二级（或同等占位）。</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>
