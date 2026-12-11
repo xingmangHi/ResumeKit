@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简约_毕业生_青绿简历模板</title>
+<style>
+  /* ========== 主题色（叶青绿 / 橄榄绿，对齐懒人 1006 圆图意图） ========== */
+  :root {
+    --primary:       #8cc152;
+    --primary-dark:  #6fa03a;
+    --primary-soft:  #eef6e3;
+    --ink:           #333333;
+    --text:          #555555;
+    --muted:         #666666;
+    --divider:       #d6c698;
+    --photo-bg:      #f3f4f6;
+    --bg:            #ffffff;
+    --paper:         #ffffff;
+  }
+
+  /* ========== 打印：A4 ========== */
+  @page { size: A4 portrait; margin: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "思源黑体", "Microsoft YaHei", "微软雅黑",
+                 -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "PingFang SC", "Hiragino Sans GB",
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* ========== 通用：固定 A4 纸张盒 ========== */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 12mm 15mm 11mm;
+    background: var(--paper);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  /* ========== 屏幕：外装饰 ========== */
+  @media screen {
+    html { background: #888; }
+    body { background: #888; padding: 20px; }
+    .page {
+      outline: 1.5px solid #555;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+    }
+  }
+
+  /* ========== 打印：移除外装饰 ========== */
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; }
+    .page { outline: none; box-shadow: none; }
+    .section-title { break-after: avoid; }
+    .item { break-inside: avoid; }
+    .header { break-after: avoid; }
+    .bottom-cols { break-inside: avoid; }
+  }
+
+  /* ========== 头部三列：姓名意向 | 基本信息 | 圆形证件照 ========== */
+  .header {
+    display: grid;
+    grid-template-columns: minmax(70mm, 1.05fr) minmax(55mm, 1.15fr) 34mm;
+    column-gap: 14px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .header-name {
+    min-width: 0;
+  }
+  .name {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 6px;
+    line-height: 1.15;
+  }
+  .intent {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .intent .label { color: var(--muted); }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .contact-item .ico {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background: var(--primary);
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .contact-item .ico svg {
+    width: 11px;
+    height: 11px;
+    display: block;
+  }
+  .contact-item .value { word-break: break-all; }
+
+  .photo {
+    width: 34mm;
+    height: 34mm;
+    border-radius: 50%;
+    background: var(--photo-bg);
+    flex-shrink: 0;
+    justify-self: end;
+  }
+
+  /* ========== 章节：绿方块图标 + 标题 + 底部分隔线 ========== */
+  .section { margin-top: 12px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .section-title .ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background: var(--primary);
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .section-title .ico svg {
+    width: 12px;
+    height: 12px;
+    display: block;
+  }
+  .section-title .title-text {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .section-title .rule {
+    flex: 1;
+    height: 0;
+    border-bottom: 1.5px solid var(--divider);
+    min-width: 12px;
+  }
+
+  /* ========== 条目：日期 | 机构 | 岗位/专业 ========== */
+  .item { margin-top: 8px; }
+  .item + .item { margin-top: 10px; }
+  .item-head {
+    display: grid;
+    grid-template-columns: 38mm 1fr auto;
+    align-items: baseline;
+    column-gap: 10px;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  .item-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .item-mid { text-align: center; }
+  .item-role { text-align: right; white-space: nowrap; }
+
+  .item-desc {
+    margin-top: 3px;
+    color: var(--text);
+    font-size: 12px;
+  }
+  .item-desc .k { font-weight: 700; }
+  .bul {
+    list-style: none;
+    margin-top: 2px;
+  }
+  .bul li {
+    padding-left: 14px;
+    text-indent: -14px;
+    margin-top: 2px;
+  }
+  .bul li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: 700;
+    margin-right: 8px;
+  }
+
+  /* ========== 底部短双栏：荣誉奖励 | 技能证书 ========== */
+  .bottom-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    margin-top: 10px;
+    align-items: start;
+  }
+  .bottom-cols .section { margin-top: 0; }
+  .plain-list {
+    list-style: none;
+    font-size: 12px;
+  }
+  .plain-list li {
+    padding-left: 14px;
+    text-indent: -14px;
+    margin-top: 3px;
+  }
+  .plain-list li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: 700;
+    margin-right: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ========== 头部三列 ========== -->
+  <header class="header">
+    <div class="header-name">
+      <div class="name">姓　　名</div>
+      <div class="intent"><span class="label">求职意向：</span>某某岗位</div>
+    </div>
+
+    <div class="contact-list">
+      <div class="contact-item">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="12" height="11" rx="1"/>
+            <line x1="2" y1="6.5" x2="14" y2="6.5"/>
+            <line x1="5" y1="1.5" x2="5" y2="4"/>
+            <line x1="11" y1="1.5" x2="11" y2="4"/>
+          </svg>
+        </span>
+        <span class="value">XXXX.XX</span>
+      </div>
+      <div class="contact-item">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 3 L 6 3 L 7 6 L 5.5 7.5 C 6.5 9.5, 8 11, 10 11.5 L 11.5 10 L 14 11 L 14 13.5 L 12.5 14.5 C 7 14.5, 1.5 9, 1.5 3.5 L 1.5 2 Z"/>
+          </svg>
+        </span>
+        <span class="value">+86 XXX XXXX XXXX</span>
+      </div>
+      <div class="contact-item">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.5" y="3.5" width="13" height="9" rx="1"/>
+            <path d="M1.8 4.5 L 8 9 L 14.2 4.5"/>
+          </svg>
+        </span>
+        <span class="value">name@example.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 1.8 C 5.2 1.8, 3 4, 3 6.8 C 3 10.2, 8 14.2, 8 14.2 C 8 14.2, 13 10.2, 13 6.8 C 13 4, 10.8 1.8, 8 1.8 Z"/>
+            <circle cx="8" cy="6.8" r="1.8"/>
+          </svg>
+        </span>
+        <span class="value">某某市</span>
+      </div>
+    </div>
+
+    <div class="photo" role="img" aria-label="证件照占位"></div>
+  </header>
+
+  <!-- ========== 教育背景 ========== -->
+  <section class="section">
+    <div class="section-title">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2.5 L 1.5 6.2 L 8 9.9 L 14.5 6.2 Z"/>
+          <path d="M3.2 7.5 L 3.2 12 C 3.2 12, 5.2 13.5, 8 13.5 C 10.8 13.5, 12.8 12, 12.8 12 L 12.8 7.5"/>
+          <line x1="14.5" y1="6.2" x2="14.5" y2="11"/>
+        </svg>
+      </span>
+      <span class="title-text">教育背景</span>
+      <span class="rule"></span>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-mid">某某大学</span>
+        <span class="item-role">某某专业（本科）</span>
+      </div>
+      <div class="item-desc">
+        <div><span class="k">主修课程：</span>某某课程 A、某某课程 B、某某课程 C、某某课程 D、某某课程 E、某某课程 F、某某课程 G、某某课程 H、某某课程 I、某某课程 J</div>
+        <div><span class="k">在校成绩：</span>GPA X.XX / 专业前 XX%；某某层次/荣誉</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 实习经历 ========== -->
+  <section class="section">
+    <div class="section-title">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="12" height="9" rx="1"/>
+          <path d="M5 5 L 5 3.5 C 5 2.7, 5.7 2, 6.5 2 L 9.5 2 C 10.3 2, 11 2.7, 11 3.5 L 11 5"/>
+          <line x1="2" y1="8" x2="14" y2="8"/>
+        </svg>
+      </span>
+      <span class="title-text">实习经历</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-mid">某某公司 · 某某部门</span>
+        <span class="item-role">某某岗位实习生</span>
+      </div>
+      <ul class="bul">
+        <li>参与 xx项目 需求分析与方案整理，协助推进跨部门协作与里程碑交付。</li>
+        <li>完成 xx活动 执行与数据复盘，输出可复用流程文档与周报模板。</li>
+        <li>独立完成竞品调研与用户访谈纪要，支撑业务决策与迭代优先级。</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-mid">某某公司 · 某某部门</span>
+        <span class="item-role">某某岗位实习生</span>
+      </div>
+      <ul class="bul">
+        <li>协助维护客户沟通与反馈收集，沉淀常见问题手册并缩短响应时长。</li>
+        <li>参与内容策划与渠道投放，跟踪关键转化指标并给出优化建议。</li>
+        <li>配合完成 xx项目 材料整理与对内汇报，保障节点按时交付。</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-mid">某某大学 · 某某社团</span>
+        <span class="item-role">某某职务</span>
+      </div>
+      <ul class="bul">
+        <li>统筹 xx活动 策划与落地，协调 XX 人团队分工与现场执行。</li>
+        <li>负责对外宣传物料与推送排期，单篇阅读量达 XXXX。</li>
+        <li>组织例会与新人培训，沉淀部门协作规范与知识库。</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-date">XXXX.XX - XXXX.XX</span>
+        <span class="item-mid">某某大学 · 某某部门</span>
+        <span class="item-role">某某职务</span>
+      </div>
+      <ul class="bul">
+        <li>参与 xx项目 采写与编辑，累计发布稿件 XX 篇。</li>
+        <li>协助策划主题宣传周，完成物料设计与现场布置。</li>
+        <li>对接外联资源，保障活动场地与设备按时到位。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 底部短双栏 ========== -->
+  <div class="bottom-cols">
+    <section class="section">
+      <div class="section-title">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 1.8 L 9.8 5.6 L 14 6.1 L 10.9 9 L 11.7 13.2 L 8 11.2 L 4.3 13.2 L 5.1 9 L 2 6.1 L 6.2 5.6 Z"/>
+          </svg>
+        </span>
+        <span class="title-text">荣誉奖励</span>
+      <span class="rule"></span>
+    </div>
+      <ul class="plain-list">
+        <li>获 XXX 一等奖(XXXX)</li>
+        <li>获 XXX 二等奖(XXXX)</li>
+        <li>获某某层次/荣誉奖学金(XXXX)</li>
+        <li>获校级优秀学生干部(XXXX)</li>
+        <li>获院级优秀团员(XXXX)</li>
+        <li>获 XXX 优秀志愿者(XXXX)</li>
+        <li>获某某竞赛优胜奖(XXXX)</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="2" width="10" height="12" rx="1"/>
+            <line x1="5.5" y1="5" x2="10.5" y2="5"/>
+            <line x1="5.5" y1="7.5" x2="10.5" y2="7.5"/>
+            <line x1="5.5" y1="10" x2="9" y2="10"/>
+          </svg>
+        </span>
+        <span class="title-text">技能证书</span>
+      <span class="rule"></span>
+    </div>
+      <ul class="plain-list">
+        <li>大学英语四 / 六级证书</li>
+        <li>计算机二级 / 办公软件</li>
+        <li>普通话等级证书</li>
+        <li>熟悉 Excel / PPT / 基础数据分析</li>
+        <li>了解某某工具 / 某某框架基础</li>
+        <li>具备基础数据分析与可视化能力</li>
+        <li>驾照 / 其他职业资格证书（按需）</li>
+      </ul>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>
